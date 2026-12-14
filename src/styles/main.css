@@ -3,7 +3,7 @@
 ========================================= */
 
 :root {
-    --color-primary: #e52b32;
+    --color-primary: #12924d;
     --color-dark: #111214;
     --color-dark-soft: #191a1d;
     --color-panel: #202125;
@@ -301,16 +301,16 @@ h2 em {
     transition: 0.2s;
 }
 
-.button-red {
+.button-primary {
     background: var(--color-primary);
 }
 
-.button-red:hover {
-    background: #bd1f27;
+.button-primary:hover {
+    background: #0b6e39;
     transform: translateY(-2px);
 }
 
-.button-red span {
+.button-primary span {
     color: white;
     margin-left: 12px;
 }
@@ -1234,13 +1234,13 @@ h2 em {
 
 .person-card {
     min-height: 300px;
-    border-bottom: 3px solid #e52b32;
+    border-bottom: 3px solid var(--color-primary);
 }
 
 /* CALENDARIO */
 
 .event-status {
-    color: #e52b32;
+    color: var(--color-primary);
     font-weight: 900;
     letter-spacing: 1px;
 }

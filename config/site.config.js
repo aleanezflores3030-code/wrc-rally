@@ -6,7 +6,7 @@ export const siteConfig = {
     language: "es",
 
     theme: {
-        primary: "#E52B32",
+        primary: "#12924D",
         secondary: "#111214",
         background: "#191A1D",
         text: "#F4F2EE"
