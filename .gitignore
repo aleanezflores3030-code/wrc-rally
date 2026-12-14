@@ -1,0 +1,29 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+
+# Editores
+.idea/
+
+# Variables privadas
+.env
+.env.*
+!.env.example
+
+# Credenciales
+*.pem
+*.key
+
+# Archivos temporales
+*.log
+.tmp/
+.temp/
+
+# Archivos de respaldo
+*.bak
+*.old

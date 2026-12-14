@@ -1,0 +1,1246 @@
+/* =========================================
+   WRC RALLY - ESTILOS PRINCIPALES
+========================================= */
+
+:root {
+    --color-primary: #e52b32;
+    --color-dark: #111214;
+    --color-dark-soft: #191a1d;
+    --color-panel: #202125;
+    --color-white: #f4f2ee;
+    --color-muted: #a4a3a0;
+    --color-border: rgba(255, 255, 255, 0.13);
+
+    --font-title: "Barlow Condensed", Impact, sans-serif;
+    --font-body: "Inter", Arial, sans-serif;
+
+    --container: 1180px;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--color-dark);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(var(--container), calc(100% - 48px));
+    margin: auto;
+}
+
+/* =========================================
+   BARRA SUPERIOR
+========================================= */
+
+.announcement {
+    height: 30px;
+    background: var(--color-primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #ffffff30;
+}
+
+/* =========================================
+   NAVEGACIÓN
+========================================= */
+
+.site-header {
+    height: 76px;
+    padding: 0  max(24px, calc((100vw - var(--container)) / 2));
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--color-dark);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.brand-mark {
+    width: 37px;
+    height: 37px;
+
+    background: var(--color-primary);
+
+    display: grid;
+    place-items: center;
+
+    font: 900 29px var(--font-title);
+    font-style: italic;
+
+    clip-path: polygon(0 0, 100% 0, 83% 100%, 0 100%);
+}
+
+.brand-copy {
+    font: 900 21px var(--font-title);
+    line-height: 0.8;
+}
+
+.brand-copy span {
+    display: block;
+    color: var(--color-primary);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin-top: 5px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.main-nav a {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: #c8c7c3;
+    transition: 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: white;
+}
+
+.main-nav a.active::after {
+    content: "";
+    display: block;
+
+    height: 2px;
+    background: var(--color-primary);
+
+    margin-top: 9px;
+}
+
+.header-cta {
+    border: 1px solid #555;
+    padding: 12px 14px;
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.header-cta span {
+    color: var(--color-primary);
+    margin-left: 10px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* =========================================
+   PORTADA PRINCIPAL
+========================================= */
+
+.hero {
+    min-height: 650px;
+    height: min(760px, calc(100vh - 106px));
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    background: #28292c;
+}
+
+.hero-image,
+.hero-shade,
+.feature-photo,
+.feature-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-image {
+    background:
+        url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=2200&q=85")
+        center 54% / cover;
+
+    filter: saturate(0.75);
+}
+
+.hero-shade {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(10, 11, 13, 0.94),
+            rgba(10, 11, 13, 0.74) 42%,
+            rgba(10, 11, 13, 0.12)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(10, 11, 13, 0.65),
+            transparent 30%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #d1cfca;
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    margin-bottom: 17px;
+}
+
+.eyebrow-line {
+    width: 27px;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.hero h1 {
+    font: 900 clamp(76px, 11vw, 142px) / 0.76 var(--font-title);
+
+    letter-spacing: -2px;
+    margin-bottom: 27px;
+}
+
+.hero h1 em,
+h2 em {
+    color: var(--color-primary);
+    font-style: normal;
+}
+
+.hero-description {
+    max-width: 420px;
+
+    color: #d0cfcb;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+/* BOTONES */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 15px 19px;
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    transition: 0.2s;
+}
+
+.button-red {
+    background: var(--color-primary);
+}
+
+.button-red:hover {
+    background: #bd1f27;
+    transform: translateY(-2px);
+}
+
+.button-red span {
+    color: white;
+    margin-left: 12px;
+}
+
+.button-light {
+    background: var(--color-white);
+    color: var(--color-dark);
+}
+
+.text-link {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.text-link span {
+    color: var(--color-primary);
+    margin-left: 8px;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 70px;
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    color: #c6c4bf;
+}
+
+.meta-rule {
+    width: 58px;
+    height: 1px;
+    background: var(--color-primary);
+}
+
+.hero-stamp {
+    position: absolute;
+    right: 9%;
+    bottom: 18%;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+    border: 1px solid #ffffff70;
+    padding: 13px 17px;
+
+    transform: rotate(-8deg);
+}
+
+.hero-stamp span {
+    font: 700 12px var(--font-title);
+    letter-spacing: 4px;
+}
+
+.hero-stamp strong {
+    font: 900 30px var(--font-title);
+    color: var(--color-primary);
+}
+
+.hero-stamp small {
+    font-size: 7px;
+    letter-spacing: 2px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #c3c1bc;
+}
+
+/* =========================================
+   CINTA DECORATIVA
+========================================= */
+
+.ticker {
+    height: 57px;
+
+    background: #e9e7e2;
+    color: #171719;
+
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    gap: 38px;
+    min-width: 100%;
+
+    white-space: nowrap;
+
+    font: 800 19px var(--font-title);
+    letter-spacing: 1px;
+}
+
+.ticker-track b {
+    color: var(--color-primary);
+}
+
+/* =========================================
+   SECCIONES GENERALES
+========================================= */
+
+.section {
+    padding: 92px 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+
+    margin-bottom: 34px;
+}
+
+.section-heading h2,
+.feature-content h2,
+.results-layout h2 {
+    font: 900 clamp(42px, 6vw, 67px) / 0.88 var(--font-title);
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-note {
+    color: var(--color-muted);
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   NOTICIAS
+========================================= */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 16px;
+}
+
+.news-card {
+    background: var(--color-dark-soft);
+    min-width: 0;
+}
+
+.news-image {
+    height: 190px;
+
+    position: relative;
+
+    background-size: cover;
+    background-position: center;
+}
+
+.news-card:first-child .news-image {
+    height: 250px;
+}
+
+.news-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+
+    padding: 7px 9px;
+
+    background: var(--color-primary);
+
+    font-size: 8px;
+    font-weight: 900;
+}
+
+.news-body {
+    padding: 20px;
+}
+
+.news-meta {
+    color: var(--color-muted);
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.news-body h3 {
+    font: 800 25px / 1.02 var(--font-title);
+    text-transform: uppercase;
+
+    margin: 12px 0;
+}
+
+.news-body p {
+    color: #aaa9a5;
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    margin-bottom: 17px;
+}
+
+.read-more {
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+/* =========================================
+   SECCIÓN DESTACADA
+========================================= */
+
+.feature-band {
+    min-height: 430px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.feature-photo {
+    background:
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85")
+        center / cover;
+
+    filter: saturate(0.65);
+}
+
+.feature-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(12, 13, 15, 0.94),
+        rgba(12, 13, 15, 0.56) 62%,
+        rgba(12, 13, 15, 0.12)
+    );
+}
+
+.feature-content {
+    position: relative;
+    padding: 75px 0;
+}
+
+.feature-content h2 {
+    font-size: clamp(47px, 7vw, 78px);
+    margin-bottom: 18px;
+}
+
+.feature-content > p:not(.eyebrow) {
+    color: #ccc;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    max-width: 390px;
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   PILOTOS
+========================================= */
+
+.people-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.person-card {
+    min-height: 270px;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+
+    background: var(--color-panel);
+
+    transition: 0.3s;
+}
+
+.person-card:hover {
+    transform: translateY(-5px);
+}
+
+.person-number {
+    position: absolute;
+    top: 12px;
+    left: 17px;
+
+    font: 900 42px var(--font-title);
+    color: #ffffff26;
+}
+
+.person-silhouette {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(0deg, #161719, transparent 70%),
+        radial-gradient(ellipse at 65% 28%, #555, #292a2d 34%, transparent 65%);
+}
+
+.person-card:nth-child(2) .person-silhouette {
+    background:
+        linear-gradient(0deg, #161719, transparent 70%),
+        radial-gradient(ellipse at 35% 25%, #5a4140, #292a2d 40%, transparent 70%);
+}
+
+.person-card:nth-child(3) .person-silhouette {
+    background:
+        linear-gradient(0deg, #161719, transparent 70%),
+        radial-gradient(ellipse at 65% 25%, #4d554e, #292a2d 40%, transparent 70%);
+}
+
+.person-card:nth-child(4) .person-silhouette {
+    background:
+        linear-gradient(0deg, #161719, transparent 70%),
+        radial-gradient(ellipse at 45% 25%, #55504a, #292a2d 40%, transparent 70%);
+}
+
+.person-country,
+.person-card h3,
+.person-team {
+    position: relative;
+}
+
+.person-country {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+    color: #c6c4bf;
+}
+
+.person-card h3 {
+    font: 900 29px / 0.95 var(--font-title);
+    margin: 7px 0 4px;
+}
+
+.person-team {
+    color: #aaa;
+    font-size: 9px;
+}
+
+/* =========================================
+   EQUIPOS
+========================================= */
+
+.dark-panel {
+    background: #1a1b1e;
+    padding: 88px 0;
+}
+
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.team-card {
+    min-height: 145px;
+
+    padding: 23px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    border: 1px solid var(--color-border);
+
+    transition: 0.2s;
+}
+
+.team-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.team-symbol {
+    font: 900 31px var(--font-title);
+    color: var(--color-primary);
+}
+
+.team-card h3 {
+    font: 800 23px var(--font-title);
+    margin: 15px 0 3px;
+}
+
+.team-card p {
+    font-size: 9px;
+    color: var(--color-muted);
+}
+
+/* =========================================
+   CALENDARIO
+========================================= */
+
+.calendar-list {
+    border-top: 1px solid var(--color-border);
+}
+
+.event-row {
+    display: grid;
+    grid-template-columns: 75px 1fr 1fr 110px;
+
+    align-items: center;
+    gap: 18px;
+
+    padding: 18px 12px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    transition: 0.2s;
+}
+
+.event-row:hover {
+    background: #1b1c1f;
+}
+
+.event-round {
+    font: 900 25px var(--font-title);
+    color: var(--color-primary);
+}
+
+.event-name {
+    font: 800 21px var(--font-title);
+    text-transform: uppercase;
+}
+
+.event-location {
+    font-size: 10px;
+    color: var(--color-muted);
+}
+
+.event-date {
+    text-align: right;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.event-status {
+    text-align: right;
+    font-size: 8px;
+    color: #aaa;
+}
+
+.data-disclaimer {
+    color: #777;
+    font-size: 9px;
+    line-height: 1.6;
+
+    margin-top: 15px;
+}
+
+/* =========================================
+   RESULTADOS
+========================================= */
+
+.results-section {
+    padding: 90px 0;
+
+    background: #e9e7e2;
+    color: #171719;
+}
+
+.results-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+
+    gap: 65px;
+    align-items: center;
+}
+
+.results-layout .eyebrow {
+    color: #5c5b59;
+}
+
+.results-copy {
+    max-width: 320px;
+
+    color: #666;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    margin: 18px 0 24px;
+}
+
+.standings-card {
+    padding: 25px 27px;
+
+    background: #17181a;
+    color: white;
+}
+
+.standings-title,
+.standing-row {
+    display: grid;
+    grid-template-columns: 45px 1fr 70px;
+    align-items: center;
+}
+
+.standings-title {
+    padding-bottom: 14px;
+
+    color: #aaa;
+
+    font-size: 8px;
+    letter-spacing: 1.5px;
+
+    border-bottom: 1px solid #ffffff25;
+}
+
+.standings-title span:last-child {
+    text-align: right;
+}
+
+.standing-row {
+    padding: 14px 0;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.standing-position {
+    font: 900 23px var(--font-title);
+    color: var(--color-primary);
+}
+
+.standing-name {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.standing-team {
+    display: block;
+
+    color: #999;
+    font-size: 8px;
+
+    margin-top: 4px;
+}
+
+.standing-points {
+    text-align: right;
+    font: 800 17px var(--font-title);
+}
+
+.standings-foot {
+    color: #777;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+
+    margin-top: 15px;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.site-footer {
+    background: #101113;
+    padding: 42px 0 20px;
+}
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 35px;
+}
+
+.footer-main > p {
+    color: #aaa;
+
+    font: 800 19px / 1.05 var(--font-title);
+}
+
+.footer-main > p strong {
+    color: white;
+}
+
+.back-top {
+    font-size: 8px;
+    letter-spacing: 1px;
+    font-weight: 900;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--color-border);
+
+    color: #777;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .main-nav {
+        gap: 14px;
+    }
+
+    .main-nav a {
+        font-size: 9px;
+    }
+
+    .header-cta {
+        display: none;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .news-card:first-child {
+        grid-column: span 2;
+    }
+
+    .people-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .results-layout {
+        gap: 30px;
+    }
+
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 680px) {
+
+    .container {
+        width: calc(100% - 34px);
+    }
+
+    .announcement {
+        font-size: 7px;
+    }
+
+    .site-header {
+        height: 66px;
+        padding: 0 17px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        background: none;
+        border: none;
+        padding: 10px;
+    }
+
+    .menu-toggle span {
+        width: 24px;
+        height: 2px;
+        background: white;
+    }
+
+    .main-nav {
+        display: none;
+
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+
+        background: #151619;
+
+        padding: 18px;
+
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 13px 5px;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .main-nav a.active::after {
+        display: none;
+    }
+
+    .hero {
+        height: 690px;
+        min-height: 620px;
+    }
+
+    .hero h1 {
+        font-size: clamp(77px, 18vw, 112px);
+    }
+
+    .hero-description {
+        max-width: 310px;
+    }
+
+    .hero-stamp {
+        right: 7%;
+        bottom: 17%;
+        transform: scale(0.78) rotate(-8deg);
+    }
+
+    .hero-meta {
+        margin-top: 48px;
+    }
+
+    .hero-bottom {
+        font-size: 6px;
+    }
+
+    .ticker {
+        height: 47px;
+    }
+
+    .ticker-track {
+        font-size: 16px;
+        gap: 22px;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .section-heading {
+        align-items: start;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 48px;
+    }
+
+    .section-note,
+    .section-heading > .text-link {
+        font-size: 7px;
+        text-align: right;
+        margin-top: 10px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-card:first-child {
+        grid-column: auto;
+    }
+
+    .news-image,
+    .news-card:first-child .news-image {
+        height: 205px;
+    }
+
+    .feature-band {
+        min-height: 390px;
+    }
+
+    .feature-content h2 {
+        font-size: 53px;
+    }
+
+    .people-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .person-card {
+        min-height: 225px;
+        padding: 14px;
+    }
+
+    .person-card h3 {
+        font-size: 25px;
+    }
+
+    .teams-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .team-card {
+        padding: 16px;
+        min-height: 130px;
+    }
+
+    .team-card h3 {
+        font-size: 20px;
+    }
+
+    .event-row {
+        grid-template-columns: 43px 1fr auto;
+        gap: 10px;
+        padding: 15px 5px;
+    }
+
+    .event-round {
+        font-size: 20px;
+    }
+
+    .event-name {
+        font-size: 18px;
+    }
+
+    .event-location {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .event-date {
+        grid-column: 3;
+        grid-row: 1;
+        font-size: 8px;
+    }
+
+    .event-status {
+        display: none;
+    }
+
+    .results-section {
+        padding: 65px 0;
+    }
+
+    .results-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .standings-card {
+        padding: 20px;
+    }
+
+    .footer-main {
+        align-items: start;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .footer-main > p {
+        font-size: 16px;
+    }
+
+    .back-top {
+        margin-left: auto;
+    }
+
+    .footer-bottom {
+        gap: 12px;
+        line-height: 1.5;
+        flex-wrap: wrap;
+        font-size: 7px;
+    }
+
+}
+
+
+/* =========================================
+   INFORMACIÓN ADICIONAL DE EQUIPOS
+========================================= */
+
+.team-card {
+    position: relative;
+    overflow: hidden;
+    background: #202125;
+    min-height: 175px;
+}
+
+.team-card .team-symbol {
+    font-size: 38px;
+}
+
+.team-card .team-car {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+/* PILOTOS */
+
+.person-card {
+    min-height: 300px;
+    border-bottom: 3px solid #e52b32;
+}
+
+/* CALENDARIO */
+
+.event-status {
+    color: #e52b32;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
